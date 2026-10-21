@@ -1,0 +1,105 @@
+{
+    "status": "passed",
+    "checks": [
+        {
+            "name": "timeline_playback",
+            "passed": true,
+            "detail": "(0.00, 4.40, 0.00)"
+        },
+        {
+            "name": "ground_and_idle",
+            "passed": true,
+            "detail": "(0.80, 0.72, 0.00)"
+        },
+        {
+            "name": "move_right_and_run",
+            "passed": true,
+            "detail": "(3.11, 0.72, 0.00)"
+        },
+        {
+            "name": "jump_and_animation",
+            "passed": true,
+            "detail": "(3.19, 2.40, 0.00)"
+        },
+        {
+            "name": "landing",
+            "passed": true,
+            "detail": "(3.19, 0.72, 0.00)"
+        },
+        {
+            "name": "move_left_and_flip",
+            "passed": true,
+            "detail": "(12.93, 0.72, 0.00)"
+        },
+        {
+            "name": "thorn_respawn",
+            "passed": true,
+            "detail": "respawns=1"
+        },
+        {
+            "name": "fall_respawn",
+            "passed": true,
+            "detail": "respawns=2"
+        },
+        {
+            "name": "goal_and_completion_ui",
+            "passed": true,
+            "detail": "completed=True"
+        },
+        {
+            "name": "restart",
+            "passed": true,
+            "detail": "(0.80, 0.72, 0.00)"
+        },
+        {
+            "name": "route_step_0",
+            "passed": true,
+            "detail": "(2.53, 0.72, 0.00)"
+        },
+        {
+            "name": "route_step_1",
+            "passed": true,
+            "detail": "(5.48, 2.12, 0.00)"
+        },
+        {
+            "name": "route_step_2",
+            "passed": true,
+            "detail": "(8.81, 3.24, 0.00)"
+        },
+        {
+            "name": "route_step_3",
+            "passed": true,
+            "detail": "(9.74, 3.17, 0.00)"
+        },
+        {
+            "name": "route_step_4",
+            "passed": true,
+            "detail": "(12.86, 4.29, 0.00)"
+        },
+        {
+            "name": "route_step_5",
+            "passed": true,
+            "detail": "(13.90, 4.22, 0.00)"
+        },
+        {
+            "name": "route_step_6",
+            "passed": true,
+            "detail": "(18.17, 2.22, 0.00)"
+        },
+        {
+            "name": "route_step_7",
+            "passed": true,
+            "detail": "(19.10, 2.22, 0.00)"
+        },
+        {
+            "name": "route_step_8",
+            "passed": true,
+            "detail": "(23.16, 1.47, 0.00)"
+        },
+        {
+            "name": "complete_playable_route",
+            "passed": true,
+            "detail": "spawn -> 4 platforms -> 2 thorn pits -> goal; respawns=0"
+        }
+    ]
+}

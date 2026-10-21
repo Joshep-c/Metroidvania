@@ -1,0 +1,150 @@
+{
+    "status": "passed",
+    "checks": [
+        {
+            "name": "grounded_start",
+            "passed": true,
+            "detail": "(0.80, 0.72, 0.00)"
+        },
+        {
+            "name": "double_jump",
+            "passed": true,
+            "detail": "(0.00, 7.32)"
+        },
+        {
+            "name": "third_jump_rejected",
+            "passed": true,
+            "detail": "(0.00, 4.14)"
+        },
+        {
+            "name": "dash_requested",
+            "passed": true,
+            "detail": "cooldown=0"
+        },
+        {
+            "name": "dash_velocity_and_gravity",
+            "passed": true,
+            "detail": "(16.00, 0.00)"
+        },
+        {
+            "name": "dash_invulnerability",
+            "passed": true,
+            "detail": "hp=5"
+        },
+        {
+            "name": "dash_cooldown",
+            "passed": true,
+            "detail": "0.807548"
+        },
+        {
+            "name": "dash_end_restores_gravity",
+            "passed": true,
+            "detail": "(5.66, 2.81), gravity=2.7, delta_x=3.503999"
+        },
+        {
+            "name": "health_and_hit_iframes",
+            "passed": true,
+            "detail": "hp=4"
+        },
+        {
+            "name": "knockback_preserved",
+            "passed": true,
+            "detail": "(4.00, 0.88)"
+        },
+        {
+            "name": "all_five_waypoint_followers",
+            "passed": true,
+            "detail": "Step 02 - above thorns, EnemySlime - West, EnemySlime - Exit, EnemySlime - Central, Last stepping stone"
+        },
+        {
+            "name": "slime_orientation",
+            "passed": true,
+            "detail": "Sprite direction follows route velocity."
+        },
+        {
+            "name": "moving_platform_carries_player",
+            "passed": true,
+            "detail": "player=(9.99, 3.47), platform=(10.00, 2.75, 0.00)"
+        },
+        {
+            "name": "melee_started",
+            "passed": true,
+            "detail": "Temporary collider + query window."
+        },
+        {
+            "name": "melee_damage_once_per_swing",
+            "passed": true,
+            "detail": "enemy_hp=2"
+        },
+        {
+            "name": "projectile_damage_and_enemy_death",
+            "passed": true,
+            "detail": "enemy_hp=0, active=False"
+        },
+        {
+            "name": "predicted_impact_matches_collision",
+            "passed": true,
+            "detail": "predicted=(5.57, 0.55), actual=(5.57, 0.55), error_m=0.000000"
+        },
+        {
+            "name": "prediction_isolated_from_gameplay",
+            "passed": true,
+            "detail": "Local PhysicsScene2D only."
+        },
+        {
+            "name": "physical_trajectory_matches_real_projectile",
+            "passed": true,
+            "detail": "samples=12, max_error_m=0.000000"
+        },
+        {
+            "name": "trajectory_line_and_marker",
+            "passed": true,
+            "detail": "points=35"
+        },
+        {
+            "name": "breakable_first_hit",
+            "passed": true,
+            "detail": "rock_hp=1"
+        },
+        {
+            "name": "breakable_destroyed",
+            "passed": true,
+            "detail": "active=False"
+        },
+        {
+            "name": "interaction_range",
+            "passed": true,
+            "detail": "Rejects activation from outside interaction radius."
+        },
+        {
+            "name": "rune_opens_barrier",
+            "passed": true,
+            "detail": "SELLO ABIERTO"
+        },
+        {
+            "name": "slime_contact_damage",
+            "passed": true,
+            "detail": "hp=4"
+        },
+        {
+            "name": "restart_restores_world",
+            "passed": true,
+            "detail": "Health, enemies, rocks, paths, switch and cooldowns reset."
+        },
+        {
+            "name": "lethal_damage_respawns_with_full_health",
+            "passed": true,
+            "detail": "hp=5, respawns=1"
+        },
+        {
+            "name": "prediction_world_cleanup",
+            "passed": true,
+            "detail": "Remaining local prediction scenes=0"
+        },
+        {
+            "name": "prediction_can_recreate_after_cleanup",
+            "passed": true,
+            "detail": "points=121"
+        }
+    ]
+}
