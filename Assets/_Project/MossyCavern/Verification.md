@@ -88,3 +88,49 @@ Evidencias adicionales:
 - `Captures/MossyCavern/MossyCavern_AdvancedTrajectory.png`: parábola y slimes.
 - `Captures/MossyCavern/MossyCavern_AdvancedInteractions.png`: sello y barrera.
 - [AdvancedMechanics.md](AdvancedMechanics.md): controles y componentes.
+
+## Mundo interconectado — Cueva Entrada / Profundidades Húmedas
+
+Escena nueva: `Assets/_Project/Scenes/MossyCavernWorld.unity`.
+La escena anterior se conserva. Se usan dos zonas de jerarquía en una escena,
+con transiciones de posición; no se simulan cargas entre escenas independientes.
+
+**30 comprobaciones aprobadas** por `CavernWorldSmokeTest.Start()` en Play Mode:
+
+- Siete WaypointFollower con rutas y todos sus Transforms vinculados.
+- Dos patrullas A–B horizontales sobre plataformas superiores del Nivel 1.
+- Ascensor vertical con transporte físico del jugador hasta la galería alta.
+- Dos ferris de cuatro Waypoints en bucle continuo sobre el ácido del Nivel 2.
+- Prefab `SceneTransitionTrigger` con BoxCollider2D / Is Trigger.
+  Se comprobaron además en Edit Mode los vínculos de ambas instancias al prefab.
+- La cobertura bloquea el disparo directo; el predictor encuentra un arco alto.
+- Un proyectil real alcanza la diana elevada y abre `Mossy_Door`.
+  Error medido entre impacto previsto y real: **0,000000 m** en la ejecución final.
+- Melee no abre la puerta; la diana no tiene interacción E ni salud.
+  El portal también rechaza el avance hasta resolver el puzle.
+- Entrada → Profundidades → Entrada → Profundidades mediante triggers físicos.
+- Salud conservada en **3/5** durante los viajes, misma instancia de jugador,
+  cooldown de dash, orientación e invulnerabilidad conservados.
+- Puerta abierta y estado de zona visitada persisten al regresar.
+- Puntos de llegada fuera del retorno: no hay rebote automático entre portales.
+- Cámara y checkpoint cambian según la zona. El ácido resta salud y reaparece
+  en Profundidades; el daño letal restaura salud sin perder zona ni puzle.
+- R vuelve a Entrada y reinicia explícitamente la expedición completa.
+
+Prueba final, capturas y salida de Play Mode: **0 errores y 0 advertencias**.
+Validación final de `MossyCavernWorld`: **0 incidencias**, sin scripts ausentes
+ni prefabs rotos. Se dejó guardada fuera de Play Mode, en Entrada y con la puerta
+cerrada, lista para una nueva partida.
+
+La automatización usa entradas de Editor y teletransportes para preparar cada
+caso; no acredita un recorrido completo sin teletransportes ni un guardado en
+disco entre ejecuciones. Las transiciones son entre dos zonas de la misma escena.
+
+Evidencias:
+
+- `Captures/MossyCavern/WorldSmokeTest.json`: las 30 comprobaciones.
+- `Captures/MossyCavern/MossyCavern_World_BallisticPuzzle.png`: trayectoria,
+  cobertura, diana, puerta cerrada y portal superior.
+- `Captures/MossyCavern/MossyCavern_World_DeepCavern.png`: vista general ampliada
+  de ferris, ácido, refugios, portales y patrullas, con cámara temporalmente alejada.
+- [InterconnectedWorld.md](InterconnectedWorld.md): estructura, controles y estado.

@@ -62,6 +62,8 @@ namespace MossyCavern
             Vector2 direction = body.linearVelocity.sqrMagnitude > 0f ? body.linearVelocity.normalized : Vector2.right;
             var target = other.GetComponentInParent<CavernHealth>();
             if (target != null) target.TryDamage(damage, direction * 5f + Vector2.up * 2f);
+            var projectileSwitch = other.GetComponentInParent<CavernProjectileSwitch>();
+            if (projectileSwitch != null) projectileSwitch.ReceiveProjectile(this);
             body.position = point;
             body.simulated = false;
             transform.position = point;

@@ -18,6 +18,7 @@ namespace MossyCavern
         public TMP_Text healthText;
         public TMP_Text abilityText;
         public TMP_Text interactionText;
+        public CavernWorldManager world;
         public bool Completed { get; private set; }
         public int RespawnCount { get; private set; }
         public bool ControlsLocked => Completed || Time.time < introEndsAt;
@@ -36,7 +37,8 @@ namespace MossyCavern
             health = player.GetComponent<CavernHealth>();
             combat = player.GetComponent<CavernCombat>();
             if (health != null) health.Died += OnPlayerDied;
-            resettableObjects = transform.parent.GetComponentsInChildren<MonoBehaviour>(true).OfType<ICavernResettable>().ToArray();
+            resettableObjects = transform.parent.GetComponentsInChildren<MonoBehaviour>(true)
+                .Where(m => m != null && m.gameObject.activeInHierarchy).OfType<ICavernResettable>().ToArray();
             completionPanel.SetActive(false);
             introEndsAt = Time.time + 4.2f;
             runStartedAt = introEndsAt;
@@ -60,8 +62,8 @@ namespace MossyCavern
             if (interactionText != null && combat != null) interactionText.text = combat.NearbyInteraction != null ? combat.NearbyInteraction.Prompt : "";
             if (Completed) return;
             if (Time.time < introEndsAt) objectiveText.text = "EL SELLO SE ABRE...";
-            else if (Time.time > messageUntil) objectiveText.text = "ALCANZA EL UMBRAL DE LUZ  >";
-            float progress = Mathf.InverseLerp(spawnPoint.position.x, 28.2f, player.transform.position.x);
+            else if (Time.time > messageUntil) objectiveText.text = world != null ? world.Objective : "ALCANZA EL UMBRAL DE LUZ  >";
+            float progress = world != null ? world.Progress : Mathf.InverseLerp(spawnPoint.position.x, 28.2f, player.transform.position.x);
             progressText.text = string.Format("{0:00}%   /   {1:00}:{2:00}", Mathf.RoundToInt(progress * 100f),
                 (int)Mathf.Max(0f, Time.time - runStartedAt) / 60, (int)Mathf.Max(0f, Time.time - runStartedAt) % 60);
         }
@@ -74,7 +76,7 @@ namespace MossyCavern
             if (restoreHealth) health?.Restore();
             player.Teleport(spawnPoint.position);
             followCamera.SnapToPlayer();
-            objectiveText.text = "LAS ESPINAS DUELEN. VUELVE A INTENTARLO.";
+            objectiveText.text = world != null ? "VUELVES AL REFUGIO DE ESTA ZONA." : "LAS ESPINAS DUELEN. VUELVE A INTENTARLO.";
             messageUntil = Time.time + 2f;
         }
 
@@ -105,6 +107,7 @@ namespace MossyCavern
             health?.Restore();
             if (resettableObjects != null)
                 foreach (var item in resettableObjects) item.ResetState();
+            if (world != null) world.ResetRun();
             foreach (var projectile in FindObjectsByType<CavernProjectile>())
                 Destroy(projectile.gameObject);
             player.Teleport(spawnPoint.position);

@@ -1,5 +1,9 @@
 # Mossy Cavern — El umbral verde
 
+> **Mundo de dos zonas:** abre `Assets/_Project/Scenes/MossyCavernWorld.unity`.
+> [InterconnectedWorld.md](InterconnectedWorld.md) describe los portales,
+> el ascensor, los ferris, el puzle balístico y la conservación del estado.
+
 > **Versión ampliada:** consulta [AdvancedMechanics.md](AdvancedMechanics.md)
 > para doble salto, dash, melee, proyectiles predictivos, slimes, plataformas
 > móviles e interruptor. Los controles siguientes describen el movimiento base.

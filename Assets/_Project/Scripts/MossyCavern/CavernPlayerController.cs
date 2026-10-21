@@ -187,14 +187,15 @@ namespace MossyCavern
             if (dashTrail != null) { dashTrail.emitting = false; dashTrail.Clear(); }
         }
 
-        public void Teleport(Vector2 position)
+        public void Teleport(Vector2 position, bool resetAbilities = true)
         {
             body.position = position;
             body.linearVelocity = Vector2.zero;
             transform.position = new Vector3(position.x, position.y, 0f);
             horizontal = 0f;
-            ResetAbilities();
-            body.gravityScale = normalGravity;
+            if (resetAbilities) ResetAbilities();
+            else if (dashTrail != null) dashTrail.Clear();
+            body.gravityScale = IsDashing ? 0f : normalGravity;
             jumpPressedTime = lastGroundedTime = float.NegativeInfinity;
             IsGrounded = false;
             Physics2D.SyncTransforms();

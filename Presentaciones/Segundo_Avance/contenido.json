@@ -1,0 +1,74 @@
+{
+  "title": "Mossy Cavern | Segundo avance del proyecto",
+  "slides": [
+    {
+      "number": 1,
+      "section": "Portada",
+      "title": "Mossy Cavern — Segundo avance del proyecto"
+    },
+    {
+      "number": 2,
+      "section": "Alcance del avance",
+      "title": "Dos zonas, un recorrido conectado"
+    },
+    {
+      "number": 3,
+      "section": "01 / Waypoints",
+      "title": "Una ruta, varios comportamientos"
+    },
+    {
+      "number": 4,
+      "section": "01 / Waypoints",
+      "title": "Nivel 1: patrullas que el jugador puede leer"
+    },
+    {
+      "number": 5,
+      "section": "01 / Waypoints",
+      "title": "Ascensor vertical: el recorrido gana altura"
+    },
+    {
+      "number": 6,
+      "section": "01 / Waypoints",
+      "title": "Nivel 2: circuitos sobre el ácido"
+    },
+    {
+      "number": 7,
+      "section": "02 / Trayectoria predictiva",
+      "title": "Apuntar antes de lanzar"
+    },
+    {
+      "number": 8,
+      "section": "02 / Trayectoria predictiva",
+      "title": "Mismo impulso. Mismo paso físico."
+    },
+    {
+      "number": 9,
+      "section": "02 / Trayectoria predictiva",
+      "title": "Un disparo que desbloquea el camino"
+    },
+    {
+      "number": 10,
+      "section": "03 / Evidencia",
+      "title": "Resultados registrados mediante MCP"
+    },
+    {
+      "number": 11,
+      "section": "03 / Integración",
+      "title": "Del movimiento al progreso del jugador"
+    },
+    {
+      "number": 12,
+      "section": "Cierre",
+      "title": "Segundo avance: sistemas que ya trabajan juntos"
+    }
+  ],
+  "verification": {
+    "source": "Captures/MossyCavern/WorldSmokeTest.json",
+    "status": "passed",
+    "checks": 30
+  },
+  "captures": [
+    "MossyCavern_World_BallisticPuzzle.png",
+    "MossyCavern_World_DeepCavern.png"
+  ]
+}

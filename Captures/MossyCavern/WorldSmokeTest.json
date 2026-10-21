@@ -1,0 +1,155 @@
+{
+    "status": "passed",
+    "checks": [
+        {
+            "name": "two_named_zones",
+            "passed": true,
+            "detail": "Level_01_Entrance, Level_02_DeepCavern"
+        },
+        {
+            "name": "waypoint_transform_links",
+            "passed": true,
+            "detail": "followers=7"
+        },
+        {
+            "name": "entrance_upper_horizontal_patrols",
+            "passed": true,
+            "detail": "Two A-B patrols on upper galleries."
+        },
+        {
+            "name": "vertical_elevator_links",
+            "passed": true,
+            "detail": "Low gallery to upper exit."
+        },
+        {
+            "name": "deep_continuous_multisegment_loops",
+            "passed": true,
+            "detail": "Two 4-point loops, L and diagonal."
+        },
+        {
+            "name": "transition_prefab_and_trigger_contract",
+            "passed": true,
+            "detail": "SceneTransitionTrigger prefab, Rigidbody2D-compatible triggers."
+        },
+        {
+            "name": "locked_portal_rejects_transition",
+            "passed": true,
+            "detail": "The puzzle is required even if the geometry is bypassed."
+        },
+        {
+            "name": "seven_followers_move_in_play_mode",
+            "passed": true,
+            "detail": "Vertical waypoint elevator, Entrance Slime A, Entrance Slime B, Floating ferry / L circuit, Floating ferry / diagonal circuit, Deep Slime / central refuge, Deep Slime / exit bank"
+        },
+        {
+            "name": "vertical_elevator_carries_player",
+            "passed": true,
+            "detail": "player=(18.70, 4.57, 0.00), elevator=(18.70, 3.85, 0.00)"
+        },
+        {
+            "name": "cover_blocks_direct_shot",
+            "passed": true,
+            "detail": "Ballistic cover / direct shot blocked"
+        },
+        {
+            "name": "projectile_only_switch",
+            "passed": true,
+            "detail": "No health/melee or E interaction entry point."
+        },
+        {
+            "name": "melee_does_not_unlock_door",
+            "passed": true,
+            "detail": "Mossy_Door remains closed."
+        },
+        {
+            "name": "predictor_finds_high_arc_behind_cover",
+            "passed": true,
+            "detail": "direction=(0.47, 0.88)"
+        },
+        {
+            "name": "physical_orb_activates_target",
+            "passed": true,
+            "detail": "projectile_hits=1"
+        },
+        {
+            "name": "organic_door_unlocked",
+            "passed": true,
+            "detail": "Collider and barrier visuals removed."
+        },
+        {
+            "name": "predicted_puzzle_impact_matches_actual",
+            "passed": true,
+            "detail": "predicted=(26.06, 7.41), actual=(26.06, 7.41), error_m=0.000000"
+        },
+        {
+            "name": "aim_line_visible",
+            "passed": true,
+            "detail": "points=47"
+        },
+        {
+            "name": "dash_before_portal",
+            "passed": true,
+            "detail": "Starting a real dash into the BoxCollider2D portal."
+        },
+        {
+            "name": "trigger_enters_deep_zone",
+            "passed": true,
+            "detail": "zone=1, transitions=1"
+        },
+        {
+            "name": "health_persists_forward",
+            "passed": true,
+            "detail": "hp=3"
+        },
+        {
+            "name": "same_player_and_cooldown_persist",
+            "passed": true,
+            "detail": "dash_remaining=0.6102371"
+        },
+        {
+            "name": "facing_and_iframes_persist",
+            "passed": true,
+            "detail": "facing=1, invulnerable=True"
+        },
+        {
+            "name": "deep_checkpoint_and_camera",
+            "passed": true,
+            "detail": "checkpoint=(51.00, 0.82, 0.00)"
+        },
+        {
+            "name": "arrival_does_not_bounce_back",
+            "passed": true,
+            "detail": "Arrival is outside the return trigger."
+        },
+        {
+            "name": "return_trigger_and_health_persist",
+            "passed": true,
+            "detail": "zone=0, hp=3"
+        },
+        {
+            "name": "puzzle_progress_persists_on_return",
+            "passed": true,
+            "detail": "Door remains open; visited flag preserved."
+        },
+        {
+            "name": "reenter_deep_without_resolving_puzzle",
+            "passed": true,
+            "detail": "zone=1, hp=3"
+        },
+        {
+            "name": "acid_respawns_in_current_zone",
+            "passed": true,
+            "detail": "player=(51.00, 0.72, 0.00), hp=2"
+        },
+        {
+            "name": "death_keeps_zone_and_progress",
+            "passed": true,
+            "detail": "Full health at deep checkpoint; solved puzzle retained."
+        },
+        {
+            "name": "restart_resets_expedition",
+            "passed": true,
+            "detail": "R resets zones, health, door, visited flag, patrols and cooldowns."
+        }
+    ]
+}

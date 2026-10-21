@@ -8,6 +8,8 @@ namespace MossyCavern
         public Vector2 introFocus = new Vector2(24f, 3f);
         public float minX = 6f;
         public float maxX = 23f;
+        public float minY = 2.8f;
+        public float maxY = 4.1f;
         private float startedAt;
         private Vector3 velocity;
         private bool introFinished;
@@ -22,7 +24,7 @@ namespace MossyCavern
         {
             if (target == null) return;
             var destination = new Vector3(Mathf.Clamp(target.position.x + 1.7f, minX, maxX),
-                Mathf.Clamp(target.position.y + 1.8f, 2.8f, 4.1f), -10f);
+                Mathf.Clamp(target.position.y + 1.8f, minY, maxY), -10f);
             float elapsed = Time.time - startedAt;
             if (!introFinished && elapsed < 4.2f)
             {
@@ -38,7 +40,8 @@ namespace MossyCavern
         {
             introFinished = true;
             velocity = Vector3.zero;
-            transform.position = new Vector3(Mathf.Clamp(target.position.x + 1.7f, minX, maxX), 2.8f, -10f);
+            transform.position = new Vector3(Mathf.Clamp(target.position.x + 1.7f, minX, maxX),
+                Mathf.Clamp(target.position.y + 1.8f, minY, maxY), -10f);
         }
     }
 }

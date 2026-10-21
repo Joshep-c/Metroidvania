@@ -1,0 +1,18 @@
+{
+  "pptxSlides": 12,
+  "speakerNotes": 12,
+  "embeddedMedia": 9,
+  "pdfPages": 12,
+  "pdfPageSize": {
+    "width": 960,
+    "height": 540
+  },
+  "widescreen16by9": true,
+  "previewImages": 12,
+  "negativeExtents": [],
+  "textOverflowCount": 0,
+  "expectedSlides": 12,
+  "sourceReportChecks": 30,
+  "openedAndExportedBy": "Microsoft PowerPoint",
+  "passed": true
+}
