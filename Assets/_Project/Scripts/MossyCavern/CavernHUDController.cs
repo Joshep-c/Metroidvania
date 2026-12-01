@@ -25,6 +25,17 @@ namespace MossyCavern
         private CavernHealth    health;
         private CavernCombat    combat;
         private CavernPlayerController playerCtrl;
+        private CavernAbilitySystem abilities;
+        private CavernWorldManager world;
+
+        // ── Banner de bloqueo y toast de habilidad ─────────────────────────
+        private GameObject blockedBannerRoot;
+        private TMP_Text blockedBannerText;
+        private GameObject abilityToastRoot;
+        private TMP_Text abilityToastTitle;
+        private TMP_Text abilityToastDetail;
+        private float abilityToastUntil;
+        private Image fadeOverlay;
 
         // ── Máscaras de vida ───────────────────────────────────────────────
         private readonly List<Image> maskIcons   = new List<Image>();
@@ -72,6 +83,8 @@ namespace MossyCavern
             health    = session.player.GetComponent<CavernHealth>();
             combat    = session.player.GetComponent<CavernCombat>();
             playerCtrl = session.player;
+            abilities  = session.player.GetComponent<CavernAbilitySystem>();
+            world      = session.world != null ? session.world : FindAnyObjectByType<CavernWorldManager>();
 
             BuildSprites();
             BuildCanvas();
@@ -79,12 +92,14 @@ namespace MossyCavern
 
             if (health != null) { health.Damaged += OnDamaged; health.Healed += OnHealed; }
             if (combat != null) combat.SoulChanged += OnSoulChanged;
+            if (abilities != null) abilities.AbilityUnlocked += OnAbilityUnlocked;
         }
 
         private void OnDestroy()
         {
             if (health  != null) { health.Damaged -= OnDamaged; health.Healed -= OnHealed; }
             if (combat  != null) combat.SoulChanged -= OnSoulChanged;
+            if (abilities != null) abilities.AbilityUnlocked -= OnAbilityUnlocked;
         }
 
         // ══════════════════════════════════════════════════════════════════
@@ -94,6 +109,8 @@ namespace MossyCavern
             if (combat != null) RefreshSoul(combat.Soul, combat.maxSoul);
             RefreshAbilityPills();
             RefreshInteractPrompt();
+            RefreshBlockedBanner();
+            RefreshAbilityToast();
 
             // F1 → panel de controles
             var kb = Keyboard.current;
@@ -173,6 +190,9 @@ namespace MossyCavern
             BuildAbilityPills(root);
             BuildInteractPrompt(root);
             BuildControlsHelp(root);
+            BuildBlockedBanner(root);
+            BuildAbilityToast(root);
+            BuildFadeOverlay(root);
         }
 
         // ── Contenedor de Alma (74×74, ancla top-left, x=24, y=-20) ──────
@@ -561,6 +581,91 @@ namespace MossyCavern
         // ══════════════════════════════════════════════════════════════════
         // ── Generación procedural de sprites ──────────────────────────────
         // ══════════════════════════════════════════════════════════════════
+        private void BuildBlockedBanner(Transform root)
+        {
+            var bg = MakeImage(root, "BlockedBanner",
+                new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
+                new Vector2(0f, 88f), new Vector2(620f, 40f));
+            bg.color = new Color(0.18f, 0.04f, 0.06f, 0.90f);
+            blockedBannerRoot = bg.gameObject;
+            blockedBannerText = MakeLabel(blockedBannerRoot.transform, "Text",
+                "", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, 16f, new Color(1f, 0.78f, 0.45f)).GetComponent<TMP_Text>();
+            blockedBannerRoot.SetActive(false);
+        }
+
+        private void BuildAbilityToast(Transform root)
+        {
+            var bg = MakeImage(root, "AbilityToast",
+                new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, -96f), new Vector2(540f, 68f));
+            bg.color = new Color(0.04f, 0.09f, 0.14f, 0.94f);
+            abilityToastRoot = bg.gameObject;
+
+            abilityToastTitle = MakeLabel(abilityToastRoot.transform, "Title",
+                "HABILIDAD DESBLOQUEADA", new Vector2(0f, 0.5f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, 17f, new Color(1f, 0.88f, 0.42f)).GetComponent<TMP_Text>();
+
+            abilityToastDetail = MakeLabel(abilityToastRoot.transform, "Detail",
+                "", new Vector2(0f, 0f), new Vector2(1f, 0.52f), new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, 13f, new Color(0.78f, 0.95f, 0.92f)).GetComponent<TMP_Text>();
+
+            abilityToastRoot.SetActive(false);
+        }
+
+        private void BuildFadeOverlay(Transform root)
+        {
+            var go = new GameObject("ScreenFade");
+            go.transform.SetParent(root, false);
+            fadeOverlay = go.AddComponent<Image>();
+            fadeOverlay.color = new Color(0f, 0f, 0f, 0f);
+            fadeOverlay.raycastTarget = false;
+            var r = fadeOverlay.rectTransform;
+            r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one;
+            r.offsetMin = Vector2.zero; r.offsetMax = Vector2.zero;
+        }
+
+        private void RefreshBlockedBanner()
+        {
+            if (blockedBannerRoot == null) return;
+            if (world == null) world = FindAnyObjectByType<CavernWorldManager>();
+            string hint = world != null ? world.BlockedHint : null;
+            bool show = !string.IsNullOrEmpty(hint);
+            if (blockedBannerRoot.activeSelf != show) blockedBannerRoot.SetActive(show);
+            if (show && blockedBannerText != null) blockedBannerText.text = hint;
+        }
+
+        private void RefreshAbilityToast()
+        {
+            if (abilityToastRoot == null) return;
+            if (abilityToastRoot.activeSelf && Time.unscaledTime > abilityToastUntil)
+                abilityToastRoot.SetActive(false);
+        }
+
+        private void OnAbilityUnlocked(CavernAbility ability)
+        {
+            if (abilityToastRoot == null) return;
+            abilityToastTitle.text = "HABILIDAD DESBLOQUEADA  ·  " + CavernAbilitySystem.GetDisplayName(ability);
+            abilityToastDetail.text = CavernAbilitySystem.GetControlHint(ability);
+            abilityToastUntil = Time.unscaledTime + 4.2f;
+            abilityToastRoot.SetActive(true);
+        }
+
+        public System.Collections.IEnumerator FadeScreen(float targetAlpha, float duration)
+        {
+            if (fadeOverlay == null) yield break;
+            float start = fadeOverlay.color.a;
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                float a = Mathf.Lerp(start, targetAlpha, duration > 0f ? Mathf.Clamp01(t / duration) : 1f);
+                fadeOverlay.color = new Color(0f, 0f, 0f, a);
+                yield return null;
+            }
+            fadeOverlay.color = new Color(0f, 0f, 0f, targetAlpha);
+        }
+
         private void BuildSprites()
         {
             maskFullSprite  = CreateMaskSprite(true);

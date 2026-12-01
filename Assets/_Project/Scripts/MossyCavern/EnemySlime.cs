@@ -31,6 +31,11 @@ namespace MossyCavern
 
         private void Start()
         {
+            if (CavernWorldState.Instance != null && CavernWorldState.Instance.IsEnemyDefeated(this))
+            {
+                gameObject.SetActive(false);
+                return;
+            }
             var session = FindAnyObjectByType<CavernGameSession>();
             if (session != null)
             {
@@ -64,7 +69,11 @@ namespace MossyCavern
             }
         }
 
-        private void Die(CavernHealth _) => StartCoroutine(DeathAnimation());
+        private void Die(CavernHealth _)
+        {
+            CavernWorldState.Instance?.MarkEnemyDefeated(this);
+            StartCoroutine(DeathAnimation());
+        }
 
         private IEnumerator DeathAnimation()
         {

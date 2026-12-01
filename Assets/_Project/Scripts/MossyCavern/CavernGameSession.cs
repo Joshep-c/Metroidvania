@@ -45,8 +45,10 @@ namespace MossyCavern
             runStartedAt = introEndsAt;
 
             // Bootstrap Hollow Knight polish systems if not already placed in scene.
+            if (player.GetComponent<CavernAbilitySystem>() == null) player.gameObject.AddComponent<CavernAbilitySystem>();
             if (player.GetComponent<CavernAudioFeedback>() == null) player.gameObject.AddComponent<CavernAudioFeedback>();
             if (player.GetComponent<CavernVFX>() == null) player.gameObject.AddComponent<CavernVFX>();
+            if (GetComponent<CavernWorldState>() == null) gameObject.AddComponent<CavernWorldState>();
             if (GetComponent<CavernHUDController>() == null) gameObject.AddComponent<CavernHUDController>();
             mapSystem = FindAnyObjectByType<CavernMapSystem>();
             if (mapSystem == null) mapSystem = gameObject.AddComponent<CavernMapSystem>();
@@ -83,7 +85,7 @@ namespace MossyCavern
             respawnAllowedAt = Time.time + 0.4f;
             RespawnCount++;
             if (restoreHealth) health?.Restore();
-            player.Teleport(spawnPoint.position);
+            if (spawnPoint != null) player.Teleport(spawnPoint.position);
             followCamera.SnapToPlayer();
             objectiveText.text = world != null ? "VUELVES AL REFUGIO DE ESTA ZONA." : "LAS ESPINAS DUELEN. VUELVE A INTENTARLO.";
             messageUntil = Time.time + 2f;
@@ -105,6 +107,12 @@ namespace MossyCavern
             progressText.text = "100%   /   COMPLETADO";
         }
 
+        public void RefreshResettables()
+        {
+            resettableObjects = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Where(m => m != null && m.gameObject.activeInHierarchy).OfType<ICavernResettable>().ToArray();
+        }
+
         public void Restart()
         {
             Completed = false;
@@ -116,11 +124,13 @@ namespace MossyCavern
             health?.Restore();
             if (resettableObjects != null)
                 foreach (var item in resettableObjects) item.ResetState();
+            CavernWorldState.Instance?.ClearAll();
+            player.GetComponent<CavernAbilitySystem>()?.ResetAbilities();
             if (world != null) world.ResetRun();
             if (mapSystem != null) mapSystem.ResetMap();
             foreach (var projectile in FindObjectsByType<CavernProjectile>())
                 Destroy(projectile.gameObject);
-            player.Teleport(spawnPoint.position);
+            if (spawnPoint != null) player.Teleport(spawnPoint.position);
             followCamera.SnapToPlayer();
             // Keep the gate open, even if restarting during the intro.
             introDirector.time = introDirector.duration;

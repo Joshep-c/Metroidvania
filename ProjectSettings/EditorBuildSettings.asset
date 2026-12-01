@@ -6,6 +6,24 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MossyCavernCore.unity
+    guid: 82345be511c497346aba960eddc5f315
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_01_Entrance.unity
+    guid: f2b1e99e3aed18143b94f55df1b7a0a2
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_02_DeepCavern.unity
+    guid: a2e7d4f7a265af447b723887d77aebc5
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_03_CrystalRuins.unity
+    guid: 06161bd417a91da4eb37c3fc5c96ec81
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_04_UmbralSanctum.unity
+    guid: ca9852cc9eecfdc42a1540303b1363bd
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Level_05_VoidHeart.unity
+    guid: aad82d543bd19af499161807afac8279
+  - enabled: 1
     path: Assets/_Project/Scenes/MossyCavernWorld.unity
     guid: b71a6f0849a8e5945b0e728dac067f89
   - enabled: 1

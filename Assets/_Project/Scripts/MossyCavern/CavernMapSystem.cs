@@ -16,6 +16,7 @@ namespace MossyCavern
             public int rows;
             public bool[] discovered;
             public bool[] pending;
+            public Color biomeColor = new Color(0.24f, 0.56f, 0.52f, 0.92f);
         }
 
         [Serializable]
@@ -61,7 +62,12 @@ namespace MossyCavern
         private void BuildZoneGrids()
         {
             zoneMaps.Clear();
-            if (world != null && world.zones != null && world.zones.Length > 0)
+            if (world != null && world.useAdditiveScenes && world.zoneCatalog != null && world.zoneCatalog.Length > 0)
+            {
+                foreach (var def in world.zoneCatalog)
+                    if (def != null) AddZone(def.displayName, def.mapBounds, def.biomeColor);
+            }
+            else if (world != null && world.zones != null && world.zones.Length > 0)
             {
                 foreach (var z in world.zones)
                 {
@@ -80,7 +86,7 @@ namespace MossyCavern
             }
         }
 
-        private void AddZone(string zoneName, Rect bounds)
+        private void AddZone(string zoneName, Rect bounds, Color? biomeColor = null)
         {
             int cols = Mathf.Max(4, Mathf.CeilToInt(bounds.width / cellSize));
             int rows = Mathf.Max(3, Mathf.CeilToInt(bounds.height / cellSize));
@@ -91,13 +97,14 @@ namespace MossyCavern
                 cols = cols,
                 rows = rows,
                 discovered = new bool[cols * rows],
-                pending = new bool[cols * rows]
+                pending = new bool[cols * rows],
+                biomeColor = biomeColor ?? new Color(0.24f, 0.56f, 0.52f, 0.92f)
             });
         }
 
         private void Update()
         {
-            if (player == null || zoneMaps.Count == 0) return;
+            if (player == null || zoneMaps.Count == 0 || (world != null && world.IsTransitioning)) return;
             int idx = Mathf.Clamp(CurrentZoneIndex, 0, zoneMaps.Count - 1);
             RevealAround(zoneMaps[idx], player.transform.position);
         }

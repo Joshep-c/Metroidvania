@@ -132,8 +132,8 @@ namespace MossyCavern
                 var zLabelGo = new GameObject("ZoneName_" + i);
                 zLabelGo.transform.SetParent(zGo.transform, false);
                 var zLabel = zLabelGo.AddComponent<TextMeshProUGUI>();
-                zLabel.text = z.zoneName.ToUpperInvariant();
-                zLabel.fontSize = 16f;
+                zLabel.text = "0" + (i + 1) + " - " + z.zoneName.ToUpperInvariant();
+                zLabel.fontSize = 13f;
                 zLabel.alignment = TextAlignmentOptions.Center;
                 zLabel.color = new Color(0.75f, 0.9f, 0.85f);
                 var zr = zLabelGo.GetComponent<RectTransform>();
@@ -153,7 +153,7 @@ namespace MossyCavern
 
         private void Update()
         {
-            if (mapSystem == null) return;
+            if (mapSystem == null || zoneTextures.Count == 0) return;
             var kb = Keyboard.current;
             if (kb != null && (kb.tabKey.wasPressedThisFrame || kb.mKey.wasPressedThisFrame))
             {
@@ -188,14 +188,14 @@ namespace MossyCavern
 
         private void RefreshTextures()
         {
-            if (mapSystem == null) return;
+            if (mapSystem == null || zoneTextures.Count == 0) return;
             for (int zIdx = 0; zIdx < mapSystem.Zones.Count && zIdx < zoneTextures.Count; zIdx++)
             {
                 var z = mapSystem.Zones[zIdx];
                 var tex = zoneTextures[zIdx];
                 var pixels = new Color[z.cols * z.rows];
                 for (int i = 0; i < pixels.Length; i++)
-                    pixels[i] = z.discovered[i] ? ExploredColor : UnexploredColor;
+                    pixels[i] = z.discovered[i] ? z.biomeColor : UnexploredColor;
                 tex.SetPixels(pixels);
                 tex.Apply();
             }

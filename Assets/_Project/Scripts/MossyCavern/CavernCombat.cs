@@ -51,6 +51,7 @@ namespace MossyCavern
         private readonly Collider2D[] overlaps = new Collider2D[24];
         private readonly HashSet<CavernHealth> hitThisSwing = new HashSet<CavernHealth>();
         private ContactFilter2D meleeFilter;
+        private CavernAbilitySystem abilities;
 
 #if UNITY_EDITOR
         [System.NonSerialized] public bool automationAim;
@@ -62,7 +63,8 @@ namespace MossyCavern
             player = GetComponent<CavernPlayerController>();
             playerHealth = GetComponent<CavernHealth>();
             if (playerHealth != null) playerHealth.Damaged += OnPlayerDamaged;
-            interactables = transform.root.GetComponentsInChildren<CavernInteractable>(true);
+            abilities = GetComponent<CavernAbilitySystem>();
+            RefreshInteractables();
             meleeFilter.SetLayerMask(meleeMask);
             meleeFilter.useTriggers = true;
             ResetState();
@@ -84,8 +86,9 @@ namespace MossyCavern
             var keyboard = Keyboard.current;
             var mouse = Mouse.current;
             var pad = Gamepad.current;
-            IsAiming = (keyboard != null && keyboard.qKey.isPressed) || (mouse != null && mouse.rightButton.isPressed)
-                || (pad != null && pad.leftTrigger.isPressed);
+            bool canShoot = abilities == null || abilities.HasProjectile;
+            IsAiming = canShoot && ((keyboard != null && keyboard.qKey.isPressed) || (mouse != null && mouse.rightButton.isPressed)
+                || (pad != null && pad.leftTrigger.isPressed));
             Vector2 direction = new Vector2(player.Facing, 0.5f);
             if (IsAiming && mouse != null && Camera.main != null)
                 direction = (Vector2)Camera.main.ScreenToWorldPoint(mouse.position.ReadValue()) - (Vector2)transform.position;
@@ -263,7 +266,7 @@ namespace MossyCavern
 
         public CavernProjectile TryShoot(Vector2 direction)
         {
-            if (!player.CanAct || Time.time < shotReadyAt || direction.sqrMagnitude < 0.01f) return null;
+            if (!player.CanAct || Time.time < shotReadyAt || direction.sqrMagnitude < 0.01f || (abilities != null && !abilities.HasProjectile)) return null;
             AimDirection = direction.normalized;
             shotReadyAt = Time.time + shotCooldown;
             predictor.Predict(LaunchOrigin, AimDirection * launchSpeed);
@@ -274,6 +277,11 @@ namespace MossyCavern
             LastProjectile.Launch(AimDirection * launchSpeed);
             ProjectileShot?.Invoke(LaunchOrigin, AimDirection);
             return LastProjectile;
+        }
+
+        public void RefreshInteractables()
+        {
+            interactables = FindObjectsByType<CavernInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         }
 
         public void AddSoul(int amount)

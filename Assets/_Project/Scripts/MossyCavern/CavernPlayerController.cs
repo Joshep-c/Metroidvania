@@ -33,7 +33,7 @@ namespace MossyCavern
         public CavernGameSession Session { get; set; }
         public bool IsDashing => Time.time < dashEndsAt;
         public float DashCooldownRemaining => Mathf.Max(0f, dashReadyAt - Time.time);
-        public int AirJumpsRemaining => jumpsUsed < 2 ? 1 : 0;
+        public int AirJumpsRemaining => (abilities == null || abilities.HasDoubleJump) && jumpsUsed < 2 ? 1 : 0;
         public int Facing => visual.flipX ? -1 : 1;
         public bool CanAct => (Session == null || !Session.ControlsLocked)
             && Time.time >= stunnedUntil && (health == null || !health.IsDead);
@@ -54,6 +54,7 @@ namespace MossyCavern
         private bool jumpHeld;
         private bool jumpReleasedEarly;
         private CavernHealth health;
+        private CavernAbilitySystem abilities;
         private float normalGravity;
         private float dashEndsAt;
         private float dashReadyAt;
@@ -78,6 +79,7 @@ namespace MossyCavern
             body = GetComponent<Rigidbody2D>();
             capsule = GetComponent<CapsuleCollider2D>();
             health = GetComponent<CavernHealth>();
+            abilities = GetComponent<CavernAbilitySystem>();
             normalGravity = body.gravityScale;
             groundFilter = new ContactFilter2D();
             groundFilter.SetLayerMask(groundMask);
@@ -171,7 +173,7 @@ namespace MossyCavern
                 jumpsUsed = 0;
                 if (!wasGrounded && body.linearVelocity.y <= 0.1f) Landed?.Invoke();
             }
-            else if (enableWallJump && CanAct && !IsDashing)
+            else if (enableWallJump && (abilities == null || abilities.HasWallJump) && CanAct && !IsDashing)
             {
                 int rightHits = capsule.Cast(Vector2.right, groundFilter, hits, 0.08f);
                 if (rightHits > 0 && Mathf.Abs(hits[0].normal.x) > 0.7f) wallDirection = 1;
@@ -241,7 +243,7 @@ namespace MossyCavern
                 IsWallSliding = false;
                 WallJumped?.Invoke();
             }
-            else if (bufferedJump && (groundJump || jumpsUsed < 2))
+            else if (bufferedJump && (groundJump || jumpsUsed < ((abilities == null || abilities.HasDoubleJump) ? 2 : 1)))
             {
                 velocity.y = jumpSpeed;
                 bool isDouble = !groundJump;
@@ -295,7 +297,7 @@ namespace MossyCavern
 
         public bool RequestDash()
         {
-            if (!CanAct || IsDashing || Time.time < dashReadyAt) return false;
+            if (!CanAct || IsDashing || Time.time < dashReadyAt || (abilities != null && !abilities.HasDash)) return false;
             dashRequested = true;
             return true;
         }
