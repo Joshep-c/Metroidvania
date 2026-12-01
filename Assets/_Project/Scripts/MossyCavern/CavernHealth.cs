@@ -13,6 +13,7 @@ namespace MossyCavern
         public bool IsInvulnerable => Time.time < invulnerableUntil;
         public event Action<CavernHealth> Died;
         public event Action<CavernHealth> Damaged;
+        public event Action<CavernHealth> Healed;
         private int current;
         private bool initialized;
         private float invulnerableUntil;
@@ -36,10 +37,25 @@ namespace MossyCavern
             initialized = true;
             invulnerableUntil = Time.time + hitInvulnerability;
             flashUntil = Time.time + 0.12f;
-            if (player != null) player.ApplyKnockback(impulse);
+            if (player != null)
+            {
+                player.ApplyKnockback(impulse);
+                CavernHitstop.Trigger(0.055f);
+                if (Camera.main != null)
+                    Camera.main.GetComponent<CavernCameraFollow>()?.AddShake(0.45f);
+            }
             else if (follower != null) follower.Push(impulse);
             Damaged?.Invoke(this);
             if (IsDead) Died?.Invoke(this);
+            return true;
+        }
+
+        public bool Heal(int amount)
+        {
+            if (amount <= 0 || IsDead || Current >= maxHealth) return false;
+            current = Mathf.Min(maxHealth, Current + amount);
+            initialized = true;
+            Healed?.Invoke(this);
             return true;
         }
 

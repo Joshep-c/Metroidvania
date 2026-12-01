@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MossyCavernWorld.unity
+    guid: b71a6f0849a8e5945b0e728dac067f89
+  - enabled: 1
+    path: Assets/_Project/Scenes/MossyCavernPlayable.unity
+    guid: 3b3da5d17fab81440aea1c909854fae8
+  - enabled: 1
     path: Assets/_Project/Scenes/Test/Template1.unity
     guid: 8fc4fc736ea3603409ffb9549a1cedbd
   m_configObjects: {}

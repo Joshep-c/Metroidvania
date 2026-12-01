@@ -29,6 +29,7 @@ namespace MossyCavern
         private float messageUntil;
         private CavernHealth health;
         private CavernCombat combat;
+        private CavernMapSystem mapSystem;
         private ICavernResettable[] resettableObjects;
 
         private void Awake()
@@ -42,6 +43,14 @@ namespace MossyCavern
             completionPanel.SetActive(false);
             introEndsAt = Time.time + 4.2f;
             runStartedAt = introEndsAt;
+
+            // Bootstrap Hollow Knight polish systems if not already placed in scene.
+            if (player.GetComponent<CavernAudioFeedback>() == null) player.gameObject.AddComponent<CavernAudioFeedback>();
+            if (player.GetComponent<CavernVFX>() == null) player.gameObject.AddComponent<CavernVFX>();
+            if (GetComponent<CavernHUDController>() == null) gameObject.AddComponent<CavernHUDController>();
+            mapSystem = FindAnyObjectByType<CavernMapSystem>();
+            if (mapSystem == null) mapSystem = gameObject.AddComponent<CavernMapSystem>();
+            if (FindAnyObjectByType<CavernMapUI>() == null) gameObject.AddComponent<CavernMapUI>();
         }
 
         private void Start()
@@ -108,6 +117,7 @@ namespace MossyCavern
             if (resettableObjects != null)
                 foreach (var item in resettableObjects) item.ResetState();
             if (world != null) world.ResetRun();
+            if (mapSystem != null) mapSystem.ResetMap();
             foreach (var projectile in FindObjectsByType<CavernProjectile>())
                 Destroy(projectile.gameObject);
             player.Teleport(spawnPoint.position);

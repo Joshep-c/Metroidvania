@@ -7,10 +7,10 @@ namespace MossyCavern
         public GameObject barrier;
         public SpriteRenderer rune;
         public float interactionRadius = 1.8f;
-        public bool Activated { get; private set; }
-        public string Prompt => Activated ? "SELLO ABIERTO" : "E / Y  >  ACTIVAR SELLO";
+        public bool Activated { get; protected set; }
+        public virtual string Prompt => Activated ? "SELLO ABIERTO" : "E / Y  >  ACTIVAR SELLO";
 
-        public bool Interact(Vector2 position)
+        public virtual bool Interact(Vector2 position)
         {
             if (Activated || Vector2.Distance(position, transform.position) > interactionRadius) return false;
             Activated = true;
@@ -19,7 +19,7 @@ namespace MossyCavern
             return true;
         }
 
-        public void ResetState()
+        public virtual void ResetState()
         {
             Activated = false;
             if (barrier != null) barrier.SetActive(true);

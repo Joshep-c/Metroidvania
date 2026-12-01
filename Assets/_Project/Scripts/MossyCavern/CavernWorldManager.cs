@@ -14,6 +14,7 @@ namespace MossyCavern
         public int CurrentZoneIndex { get; private set; }
         public int TransitionCount { get; private set; }
         public bool DeepCavernVisited { get; private set; }
+        public bool CrystalRuinsVisited { get; private set; }
         public CavernLevelZone CurrentZone => zones[CurrentZoneIndex];
         private float nextTransitionAt;
 
@@ -34,6 +35,7 @@ namespace MossyCavern
             CurrentZoneIndex = portal.destinationZone;
             TransitionCount++;
             if (CurrentZoneIndex == 1) DeepCavernVisited = true;
+            if (CurrentZoneIndex == 2) CrystalRuinsVisited = true;
             ConfigureZone();
             // Same player instance: health, iframes, cooldowns, facing and world flags survive.
             // Only position/velocity are changed; this is not a respawn or Restart().
@@ -57,7 +59,8 @@ namespace MossyCavern
             if (subtitleText != null) subtitleText.text = zone.displayName.ToUpperInvariant();
         }
 
-        public string Objective => CurrentZoneIndex == 1 ? "CRUZA LOS FERRIS SOBRE EL ACIDO  >"
+        public string Objective => CurrentZoneIndex == 2 ? "ESCALA EL POZO CRISTALINO AL UMBRAL  >"
+            : CurrentZoneIndex == 1 ? "CRUZA LOS FERRIS HACIA LAS RUINAS  >"
             : entranceSwitch.Activated ? "SELLO ABIERTO  /  CRUZA EL PORTAL SUPERIOR  >"
             : "DISPARA EN ARCO A LA DIANA DORADA  >";
 
@@ -67,6 +70,7 @@ namespace MossyCavern
         {
             CurrentZoneIndex = TransitionCount = 0;
             DeepCavernVisited = false;
+            CrystalRuinsVisited = false;
             nextTransitionAt = 0f;
             ConfigureZone();
         }

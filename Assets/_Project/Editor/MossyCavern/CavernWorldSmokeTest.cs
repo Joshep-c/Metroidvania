@@ -40,7 +40,7 @@ namespace MossyCavern.Editor
             followers = world.transform.root.GetComponentsInChildren<WaypointFollower>();
             elevator = followers.First(f => f.name == "Vertical waypoint elevator");
             forward = UnityEngine.Object.FindObjectsByType<SceneTransitionTrigger>().First(t => t.sourceZone == 0);
-            back = UnityEngine.Object.FindObjectsByType<SceneTransitionTrigger>().First(t => t.sourceZone == 1);
+            back = UnityEngine.Object.FindObjectsByType<SceneTransitionTrigger>().First(t => t.sourceZone == 1 && t.destinationZone == 0);
             report = new Report { status = "running" };
             oldBackground = Application.runInBackground;
             Application.runInBackground = true;
@@ -74,9 +74,9 @@ namespace MossyCavern.Editor
                     case 0:
                         if (world.session.ControlsLocked && elapsed < 6f) break;
                         world.session.Restart();
-                        Record("two_named_zones", world.zones.Length == 2 && world.zones[0].name == "Level_01_Entrance"
-                            && world.zones[1].name == "Level_02_DeepCavern", string.Join(", ", world.zones.Select(z => z.name)));
-                        Record("waypoint_transform_links", followers.Length == 7 && followers.All(f => f.path != null && f.path.points.Length >= 2
+                        Record("three_named_zones", world.zones.Length == 3 && world.zones[0].name == "Level_01_Entrance"
+                            && world.zones[1].name == "Level_02_DeepCavern" && world.zones[2].name == "Level_03_CrystalRuins", string.Join(", ", world.zones.Select(z => z.name)));
+                        Record("waypoint_transform_links", followers.Length == 10 && followers.All(f => f.path != null && f.path.points.Length >= 2
                             && f.path.points.All(p => p != null && p.IsChildOf(f.path.transform))), "followers=" + followers.Length);
                         var upperSlimes = world.zones[0].GetComponentsInChildren<EnemySlime>();
                         Record("entrance_upper_horizontal_patrols", upperSlimes.Length == 2 && upperSlimes.All(s => {
@@ -215,7 +215,7 @@ namespace MossyCavern.Editor
                         break;
                     case 13:
                         if (elapsed < 0.15f) break;
-                        Record("restart_resets_expedition", world.CurrentZoneIndex == 0 && world.TransitionCount == 0 && !world.DeepCavernVisited
+                        Record("restart_resets_expedition", world.CurrentZoneIndex == 0 && world.TransitionCount == 0 && !world.DeepCavernVisited && !world.CrystalRuinsVisited
                             && !world.entranceSwitch.Activated && !world.entranceSwitch.door.IsOpen && health.Current == 5,
                             "R resets zones, health, door, visited flag, patrols and cooldowns.");
                         Finish(report.checks.All(c => c.passed) ? "passed" : "failed");
