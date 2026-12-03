@@ -21,7 +21,8 @@ namespace MossyCavern
         public CavernWorldManager world;
         public bool Completed { get; private set; }
         public int RespawnCount { get; private set; }
-        public bool ControlsLocked => Completed || Time.time < introEndsAt;
+        public float RunElapsedSeconds => Mathf.Max(0f, Time.time - runStartedAt);
+        public bool ControlsLocked => Completed || Time.time < introEndsAt || (guessSurvey != null && guessSurvey.IsOpen);
 
         private float introEndsAt;
         private float runStartedAt;
@@ -30,6 +31,7 @@ namespace MossyCavern
         private CavernHealth health;
         private CavernCombat combat;
         private CavernMapSystem mapSystem;
+        private CavernGuess18Survey guessSurvey;
         private ICavernResettable[] resettableObjects;
 
         private void Awake()
@@ -53,6 +55,8 @@ namespace MossyCavern
             mapSystem = FindAnyObjectByType<CavernMapSystem>();
             if (mapSystem == null) mapSystem = gameObject.AddComponent<CavernMapSystem>();
             if (FindAnyObjectByType<CavernMapUI>() == null) gameObject.AddComponent<CavernMapUI>();
+            guessSurvey = GetComponent<CavernGuess18Survey>();
+            if (guessSurvey == null) guessSurvey = gameObject.AddComponent<CavernGuess18Survey>();
         }
 
         private void Start()
@@ -105,6 +109,7 @@ namespace MossyCavern
             completionPanel.SetActive(true);
             objectiveText.text = "UMBRAL ALCANZADO";
             progressText.text = "100%   /   COMPLETADO";
+            guessSurvey?.NotifyGameCompleted();
         }
 
         public void RefreshResettables()
